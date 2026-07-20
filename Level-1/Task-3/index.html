@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStart - Web Development Base Course</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --primary: #e63939;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: #111;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #c11212;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 50%, #111 50%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-left h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-left .subtitle {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-left p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .features-bar {
+            background: #111;
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #e63939;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 4rem;
+        }
+        
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: #111;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+        
+        .registration-form {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .step-badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .what-you-learn {
+            margin-top: 4rem;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .course-card {
+            background: #111;
+            color: white;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: #e63939;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        footer {
+            background: #111;
+            color: white;
+            padding: 3rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .torn-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(transparent, #111);
+        }
+        
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">
+                <span>&lt;/&gt;</span> CodeStart
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Benefits</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#" class="btn btn-primary">Register Now →</a>
+                <button onclick="toggleDarkMode()" style="background:none;border:none;color:white;font-size:1.4rem;cursor:pointer;">☾</button>
+            </div>
+        </nav>
+    </header>
+
+   
+    <section class="hero">
+        <div class="hero-content">
+           
+            <div class="hero-left">
+                <p class="subtitle">⭐ BEST ONLINE COURSE</p>
+                <h1>Web Development<br><span style="color:#e63939;">Base Course</span></h1>
+                <p>Start your journey in web development. Learn HTML, CSS, JavaScript and build real world projects from scratch.</p>
+                
+                <div class="hero-buttons">
+                    <a href="#" onclick="scrollToForm()" class="btn btn-primary">Enroll Now →</a>
+                    <a href="#" class="btn btn-outline">View Course Details →</a>
+                </div>
+                
+                
+                <div style="display:flex; gap:2rem; margin-top:3rem; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="background:#e63939; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white;">▶</div>
+                        <div>
+                            <strong>Live Classes</strong><br>
+                            <small>Interactive Sessions</small>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="background:#e63939; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white;">🏆</div>
+                        <div>
+                            <strong>Certificate</strong><br>
+                            <small>After Completion</small>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="background:#e63939; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white;">⏰</div>
+                        <div>
+                            <strong>Flexible Time</strong><br>
+                            <small>Learn at your pace</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div style="position:relative; display:flex; justify-content:center;">
+                <div style="position:relative; width:100%; max-width:520px;">
+                  
+                    <div style="background:#222; border-radius:20px; padding:12px; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                        <div style="background:#0a0a0a; border-radius:10px; padding:20px 15px; color:#0f0; font-family:monospace; font-size:13px; height:280px; overflow:hidden; position:relative;">
+                            <div style="color:#ffcc00;">// Welcome to CodeStart</div>
+                            <div style="margin-top:8px;">const project = {</div>
+                            <div style="margin-left:20px;">title: "E-commerce Platform",</div>
+                            <div style="margin-left:20px;">tech: ["React", "Node.js"]</div>
+                            <div>};</div>
+                            <div style="margin-top:15px; color:#ff5555;">console.log("Build something amazing!");</div>
+                        </div>
+                    </div>
+                    
+                  
+                    <div style="position:absolute; top:-30px; left:-40px; background:white; padding:12px 18px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2); font-weight:700; display:flex; align-items:center; gap:8px;">
+                        <span style="background:#e34f26; color:white; padding:4px 8px; border-radius:6px;">HTML5</span>
+                    </div>
+                    
+                    <div style="position:absolute; bottom:60px; right:-30px; background:white; padding:12px 18px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2); font-weight:700; display:flex; align-items:center; gap:8px;">
+                        <span style="background:#1572b6; color:white; padding:4px 8px; border-radius:6px;">CSS3</span>
+                    </div>
+                    
+                    <div style="position:absolute; top:120px; right:20px; background:white; padding:12px 18px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2); font-weight:700; display:flex; align-items:center; gap:8px;">
+                        <span style="background:#f0db4f; color:#000; padding:4px 8px; border-radius:6px;">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="features-bar">
+        <div class="feature-item">
+            <div class="feature-icon">👤</div>
+            <div>
+                <strong>Beginner Friendly</strong><br>
+                <small>No prior coding knowledge required</small>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">&lt;/&gt;</div>
+            <div>
+                <strong>Practical Learning</strong><br>
+                <small>Hands-on projects and exercises</small>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">💼</div>
+            <div>
+                <strong>Industry Relevant</strong><br>
+                <small>Skills that are in high demand</small>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">♾️</div>
+            <div>
+                <strong>Lifetime Access</strong><br>
+                <small>Access materials anytime, anywhere</small>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="main-content">
+      
+        <div>
+            <div style="margin-bottom:3rem;">
+                <p style="color:#e63939; font-weight:600;">JOIN THOUSANDS OF LEARNERS</p>
+                <h2 style="font-size:2.8rem; margin-bottom:1rem;">Get Started Today</h2>
+                <p style="font-size:1.2rem; color:#555;">Choose your course and fill in your details to secure your spot. Let's build something amazing together!</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-icon">👥</div>
+                    <div>
+                        <h3 style="font-size:2.2rem;">5000+</h3>
+                        <p>Students Enrolled</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📚</div>
+                    <div>
+                        <h3 style="font-size:2.2rem;">20+</h3>
+                        <p>Courses Available</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🏆</div>
+                    <div>
+                        <h3 style="font-size:2.2rem;">100+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⭐</div>
+                    <div>
+                        <h3 style="font-size:2.2rem;">4.9/5</h3>
+                        <p>Student Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="registration-form" id="registrationForm">
+            <div class="form-header">
+                <div>
+                    <h3 style="font-size:1.6rem;">Create Your Account</h3>
+                    <p style="color:#666;">Fill in your details and start your learning journey.</p>
+                </div>
+                <div class="step-badge">STEP 2 OF 2</div>
+            </div>
+            
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Select Course</label>
+                    <select class="form-input">
+                        <option>Web Development Base Course</option>
+                        <option>Advanced React</option>
+                        <option>Full Stack MERN</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-input" placeholder="Enter your password" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px; font-size:1.1rem;">
+                    Register Now →
+                </button>
+                
+                <p style="text-align:center; margin-top:1rem; font-size:0.9rem; color:#777;">
+                    🔒 Your information is secure and will never be shared.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    
+    <div class="what-you-learn" style="background:#111; color:white; padding:4rem 2rem;">
+        <div style="max-width:1400px; margin:0 auto;">
+            <h2 class="section-title" style="color:white;">What You'll Learn</h2>
+            
+            <div class="course-grid">
+                
+                <div class="course-card">
+                    <div class="card-icon">&lt;/&gt;</div>
+                    <h3>HTML5</h3>
+                    <p>Learn the structure of web pages using HTML5.</p>
+                    <a href="#" style="color:#e63939; text-decoration:none; font-weight:600;">Learn More →</a>
+                </div>
+                
+               
+                <div class="course-card">
+                    <div class="card-icon">{ }</div>
+                    <h3>CSS3</h3>
+                    <p>Style your websites and make them beautiful with CSS3.</p>
+                    <a href="#" style="color:#e63939; text-decoration:none; font-weight:600;">Learn More →</a>
+                </div>
+                
+             
+                <div class="course-card">
+                    <div class="card-icon">JS</div>
+                    <h3>JavaScript</h3>
+                    <p>Add interactivity to your websites with JavaScript.</p>
+                    <a href="#" style="color:#e63939; text-decoration:none; font-weight:600;">Learn More →</a>
+                </div>
+                
+                
+                <div class="course-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Projects</h3>
+                    <p>Build real world projects and boost your portfolio.</p>
+                    <a href="#" style="color:#e63939; text-decoration:none; font-weight:600;">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="logo" style="color:white;">
+                    <span>&lt;/&gt;</span> CodeStart
+                </div>
+                <p style="margin-top:8px; opacity:0.7;">Learn. Build. Succeed.</p>
+            </div>
+            
+            <p style="opacity:0.7;">© 2024 CodeStart. All rights reserved.</p>
+            
+            <div style="display:flex; gap:1rem;">
+                <a href="#" style="color:white; font-size:1.4rem;">📘</a>
+                <a href="#" style="color:white; font-size:1.4rem;">🐦</a>
+                <a href="#" style="color:white; font-size:1.4rem;">📷</a>
+                <a href="#" style="color:white; font-size:1.4rem;">🔗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("🎉 Registration successful! Welcome to CodeStart 🚀");
+           
+        }
+        
+      
+        function scrollToForm() {
+            document.getElementById('registrationForm').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+       
+        function toggleDarkMode() {
+            document.body.style.background = document.body.style.background ? '' : '#0a0a0a';
+            alert("🌙 Dark mode toggled (demo)");
+        }
+        
+   
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.course-card');
+            cards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+                document.querySelector('input').focus();
+            }
+        });
+        
+        console.log("%c✅ CodeStart landing page loaded successfully!", "color:#e63939; font-size:14px; font-weight:bold");
+    </script>
+</body>
+</html>
